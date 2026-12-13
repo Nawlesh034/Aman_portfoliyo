@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0A0C"/>
+      <stop offset="55%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#090D08"/>
+    </linearGradient>
+    <radialGradient id="glowLime" cx="78%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#CCFF00" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#CCFF00" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="20%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg1)"/>
+  <rect width="1280" height="720" fill="url(#glowLime)"/>
+  <rect width="1280" height="720" fill="url(#glowCyan)"/>
+
+  <!-- Subtle perspective grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1">
+    <line x1="0" y1="120" x2="1280" y2="120"/>
+    <line x1="0" y1="240" x2="1280" y2="240"/>
+    <line x1="0" y1="360" x2="1280" y2="360"/>
+    <line x1="0" y1="480" x2="1280" y2="480"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/>
+    <line x1="213" y1="0" x2="213" y2="720"/>
+    <line x1="426" y1="0" x2="426" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+    <line x1="853" y1="0" x2="853" y2="720"/>
+    <line x1="1066" y1="0" x2="1066" y2="720"/>
+  </g>
+
+  <!-- Floating timeline & retention curve card on right -->
+  <g transform="translate(650, 95) rotate(-3)" filter="url(#shadow)">
+    <rect width="540" height="440" rx="28" fill="#121417" stroke="url(#cardGlass)" stroke-width="2"/>
+    <rect x="28" y="28" width="176" height="32" rx="16" fill="#CCFF00" fill-opacity="0.14" stroke="#CCFF00" stroke-opacity="0.45"/>
+    <circle cx="48" cy="44" r="5" fill="#CCFF00"/>
+    <text x="64" y="49" fill="#CCFF00" font-family="monospace" font-size="14" font-weight="700" letter-spacing="1.5">CTR +14.8%</text>
+
+    <text x="28" y="108" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">AUDIENCE RETENTION</text>
+    <text x="28" y="136" fill="#8E96A4" font-family="monospace" font-size="15">00:00  HOOK RETENTION  84.2%</text>
+
+    <!-- Retention curve graph -->
+    <path d="M 32 340 C 110 330, 155 240, 225 225 C 295 210, 340 165, 415 155 C 455 150, 485 120, 508 112"
+          fill="none" stroke="#CCFF00" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 32 340 C 110 330, 155 240, 225 225 C 295 210, 340 165, 415 155 C 455 150, 485 120, 508 112 L 508 370 L 32 370 Z"
+          fill="#CCFF00" fill-opacity="0.12"/>
+    <circle cx="508" cy="112" r="10" fill="#CCFF00"/>
+    <circle cx="508" cy="112" r="22" fill="#CCFF00" fill-opacity="0.22"/>
+
+    <!-- Timeline clips -->
+    <rect x="28" y="384" width="130" height="28" rx="6" fill="#00E5FF" fill-opacity="0.22" stroke="#00E5FF" stroke-opacity="0.6"/>
+    <rect x="166" y="384" width="210" height="28" rx="6" fill="#CCFF00" fill-opacity="0.24" stroke="#CCFF00" stroke-opacity="0.7"/>
+    <rect x="384" y="384" width="128" height="28" rx="6" fill="#A855F7" fill-opacity="0.25" stroke="#A855F7" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- Big high-contrast YouTube thumbnail headline -->
+  <g transform="translate(72, 130)">
+    <rect x="0" y="0" width="236" height="38" rx="8" fill="#CCFF00"/>
+    <text x="18" y="25" fill="#0A0A0A" font-family="sans-serif" font-size="16" font-weight="900" letter-spacing="1.6">2026 EDITING BREAKDOWN</text>
+
+    <text x="0" y="138" fill="#FFFFFF" font-family="sans-serif" font-size="94" font-weight="900" letter-spacing="-3">WHY THIS</text>
+    <text x="0" y="238" fill="#CCFF00" font-family="sans-serif" font-size="108" font-weight="900" letter-spacing="-3">HOOK</text>
+    <text x="0" y="338" fill="#FFFFFF" font-family="sans-serif" font-size="94" font-weight="900" letter-spacing="-3">GOT 4.2M</text>
+
+    <g transform="translate(0, 386)">
+      <rect width="460" height="68" rx="14" fill="#141619" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="24" y="42" fill="#D5DAE3" font-family="sans-serif" font-size="22" font-weight="700">3-SECOND PATTERN INTERRUPTS</text>
+      <circle cx="424" cy="34" r="14" fill="#CCFF00"/>
+      <polygon points="420,27 432,34 420,41" fill="#0A0A0A"/>
+    </g>
+  </g>
+
+  <!-- Bold diagonal accent arrow -->
+  <path d="M 465 365 Q 560 325 630 275" fill="none" stroke="#CCFF00" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <polygon points="642,268 616,268 632,292" fill="#CCFF00"/>
+</svg>

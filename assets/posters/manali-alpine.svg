@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081018"/>
+      <stop offset="100%" stop-color="#132233"/>
+    </linearGradient>
+    <radialGradient id="gl" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#081018" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <rect width="720" height="1280" fill="url(#gl)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="320" x2="720" y2="320"/>
+    <line x1="0" y1="640" x2="720" y2="640"/>
+    <line x1="0" y1="960" x2="720" y2="960"/>
+    <line x1="360" y1="0" x2="360" y2="1280"/>
+  </g>
+  <!-- Viewfinder corner brackets -->
+  <g stroke="#00E5FF" stroke-opacity="0.65" stroke-width="3" fill="none">
+    <path d="M 48 92 L 48 52 L 88 52"/>
+    <path d="M 672 92 L 672 52 L 632 52"/>
+    <path d="M 48 1188 L 48 1228 L 88 1228"/>
+    <path d="M 672 1188 L 672 1228 L 632 1228"/>
+  </g>
+  <polygon points='0,743 240,473 360,623 500,433 720,743' fill='#00E5FF' fill-opacity='0.14' stroke='#00E5FF' stroke-width='3'/><line x1='0' y1='743' x2='720' y2='743' stroke='#A855F7' stroke-opacity='0.4' stroke-width='2'/>
+  <rect x="52" y="88" width="248" height="36" rx="18" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.55"/>
+  <text x="72" y="112" fill="#00E5FF" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1.5">23.98 FPS // 01:01</text>
+  <text x="360" y="870" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="72" font-weight="900" letter-spacing="-2">MANALI</text>
+  <text x="360" y="916" text-anchor="middle" fill="#A1A8B8" font-family="monospace" font-size="20" letter-spacing="2.5">ALPINE CINEMA REEL</text>
+</svg>

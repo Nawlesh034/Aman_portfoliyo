@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0A18"/>
+      <stop offset="100%" stop-color="#1B1433"/>
+    </linearGradient>
+    <radialGradient id="gl" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0D0A18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <rect width="720" height="1280" fill="url(#gl)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="320" x2="720" y2="320"/>
+    <line x1="0" y1="640" x2="720" y2="640"/>
+    <line x1="0" y1="960" x2="720" y2="960"/>
+    <line x1="360" y1="0" x2="360" y2="1280"/>
+  </g>
+  <!-- Viewfinder corner brackets -->
+  <g stroke="#A855F7" stroke-opacity="0.65" stroke-width="3" fill="none">
+    <path d="M 48 92 L 48 52 L 88 52"/>
+    <path d="M 672 92 L 672 52 L 632 52"/>
+    <path d="M 48 1188 L 48 1228 L 88 1228"/>
+    <path d="M 672 1188 L 672 1228 L 632 1228"/>
+  </g>
+  <path d='M0 583 Q 180 493 360 583 T 720 583' fill='none' stroke='#A855F7' stroke-width='4'/><path d='M0 633 Q 180 543 360 633 T 720 633' fill='none' stroke='#00E5FF' stroke-opacity='0.6' stroke-width='3'/><circle cx='360' cy='483' r='58' fill='#A855F7' fill-opacity='0.2' stroke='#A855F7' stroke-width='2'/>
+  <rect x="52" y="88" width="248" height="36" rx="18" fill="#A855F7" fill-opacity="0.14" stroke="#A855F7" stroke-opacity="0.55"/>
+  <text x="72" y="112" fill="#A855F7" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1.5">EVENT // 01:49</text>
+  <text x="360" y="870" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="72" font-weight="900" letter-spacing="-2">CRUISE</text>
+  <text x="360" y="916" text-anchor="middle" fill="#A1A8B8" font-family="monospace" font-size="20" letter-spacing="2.5">NIGHTLIFE AFTERMOVIE</text>
+</svg>

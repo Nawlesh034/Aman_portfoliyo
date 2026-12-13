@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090B0E"/>
+      <stop offset="100%" stop-color="#161A22"/>
+    </linearGradient>
+    <radialGradient id="gl" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#CCFF00" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#090B0E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#gl)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="180" x2="1280" y2="180"/>
+    <line x1="0" y1="360" x2="1280" y2="360"/>
+    <line x1="0" y1="540" x2="1280" y2="540"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+  </g>
+  <!-- Viewfinder corner brackets -->
+  <g stroke="#CCFF00" stroke-opacity="0.65" stroke-width="3" fill="none">
+    <path d="M 48 92 L 48 52 L 88 52"/>
+    <path d="M 1232 92 L 1232 52 L 1192 52"/>
+    <path d="M 48 628 L 48 668 L 88 668"/>
+    <path d="M 1232 628 L 1232 668 L 1192 668"/>
+  </g>
+  <rect x='430' y='262' width='130' height='42' rx='10' fill='#CCFF00' fill-opacity='0.28' stroke='#CCFF00' stroke-width='2'/><rect x='575' y='262' width='160' height='42' rx='10' fill='#00E5FF' fill-opacity='0.22' stroke='#00E5FF' stroke-width='2'/><rect x='750' y='262' width='100' height='42' rx='10' fill='#FFFFFF' fill-opacity='0.1' stroke='#FFFFFF' stroke-opacity='0.3'/>
+  <rect x="52" y="88" width="248" height="36" rx="18" fill="#CCFF00" fill-opacity="0.14" stroke="#CCFF00" stroke-opacity="0.55"/>
+  <text x="72" y="112" fill="#CCFF00" font-family="monospace" font-size="16" font-weight="700" letter-spacing="1.5">SHOWREEL // 2026</text>
+  <text x="640" y="490" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="86" font-weight="900" letter-spacing="-2">DIRECTOR CUT</text>
+  <text x="640" y="536" text-anchor="middle" fill="#A1A8B8" font-family="monospace" font-size="20" letter-spacing="2.5">COMMERCIALS • REELS • GRADE</text>
+</svg>

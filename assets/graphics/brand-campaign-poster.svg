@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <linearGradient id="posterBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#0B0B0D"/>
+      <stop offset="50%" stop-color="#121417"/>
+      <stop offset="100%" stop-color="#080A08"/>
+    </linearGradient>
+    <radialGradient id="posterLime" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#CCFF00" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="720" height="1280" fill="url(#posterBg)"/>
+  <rect width="720" height="1280" fill="url(#posterLime)"/>
+
+  <!-- Swiss editorial grid frame -->
+  <rect x="44" y="44" width="632" height="1192" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+  <line x1="44" y1="138" x2="676" y2="138" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <line x1="44" y1="1080" x2="676" y2="1080" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <text x="76" y="102" fill="#CCFF00" font-family="monospace" font-size="20" font-weight="700" letter-spacing="3">CAMPAIGN KEY ART // 04</text>
+  <text x="580" y="102" fill="#FFFFFF" fill-opacity="0.6" font-family="monospace" font-size="20">2026</text>
+
+  <!-- Center kinetic rings & brutalist badge -->
+  <g transform="translate(360, 520)">
+    <circle r="230" fill="none" stroke="#CCFF00" stroke-opacity="0.22" stroke-width="2"/>
+    <circle r="180" fill="#101215" stroke="#CCFF00" stroke-width="3"/>
+    <circle r="126" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-dasharray="8 8" stroke-width="2"/>
+    <polygon points="0,-88 76,44 -76,44" fill="#CCFF00" fill-opacity="0.16" stroke="#CCFF00" stroke-width="4"/>
+    <circle r="24" fill="#CCFF00"/>
+  </g>
+
+  <text x="76" y="885" fill="#FFFFFF" font-family="sans-serif" font-size="82" font-weight="900" letter-spacing="-3">OBSIDIAN</text>
+  <text x="76" y="968" fill="#CCFF00" font-family="sans-serif" font-size="76" font-weight="900" letter-spacing="-2">SERIES IV</text>
+  <text x="76" y="1025" fill="#9AA3B2" font-family="sans-serif" font-size="24" font-weight="500" letter-spacing="1">COMMERCIAL IDENTITY &amp; MOTION DIRECTION</text>
+
+  <rect x="76" y="1126" width="210" height="58" rx="29" fill="#CCFF00"/>
+  <text x="114" y="1162" fill="#0A0A0A" font-family="sans-serif" font-size="20" font-weight="800">BRAND SYSTEM</text>
+  <text x="455" y="1162" fill="#FFFFFF" fill-opacity="0.6" font-family="monospace" font-size="18">9:16 SOCIAL SPEC</text>
+</svg>
