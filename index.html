@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overall Studio — Video Editor &amp; Visual Designer Portfolio</title>
+  <title>Aman Portfoliyo — Video Editor &amp; Visual Designer Portfolio</title>
   <meta
     name="description"
     content="High-impact Video Editor &amp; Visual Designer crafting retention-obsessed reels, commercials, YouTube long-form edits, and high-CTR thumbnails."
   />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="theme-color" content="#FFFFFF" />
 
-  <!-- Preconnect & Google Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Timecodes) -->
+  <!-- Preconnect & Google Fonts: Poppins (Display and Body), JetBrains Mono (Timecodes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -29,44 +29,25 @@
     <div class="film-grain"></div>
   </div>
 
-  <!-- Custom Subtle Cursor Follower (hidden on touch/reduced-motion) -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
-    <span class="cursor-ring__label" id="cursorLabel"></span>
-  </div>
-
   <!-- ======================================================================
        1. MINIMALIST STICKY NAVBAR
        ====================================================================== -->
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a href="#hero" class="brand" aria-label="Home">
-        <span class="brand__mark" data-config="brand.mark">OS</span>
+        <span class="brand__mark" data-config="brand.mark">AP</span>
         <span class="brand__text">
-          <span class="brand__name" data-config="brand.name">OVERALL STUDIO</span>
-          <span class="brand__status">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-config="brand.availability">Available for Bookings</span>
-          </span>
+          <span class="brand__name" data-config="brand.name">AMAN PORTFOLIYO</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#work" class="nav-link">Videos</a>
-        <a href="#behance" class="nav-link">Behance</a>
-        <a href="#services" class="nav-link">Services</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#behance" class="nav-link">Graphics</a>
+        <a href="#work" class="nav-link">Videos</a>
       </nav>
 
       <div class="navbar__actions">
-        <a href="#contact" class="btn btn--lime btn--sm magnetic" data-cursor="TALK">
-          <span>Let's Talk</span>
-          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-
         <button
           class="nav-toggle"
           id="navToggle"
@@ -84,191 +65,63 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <div class="mobile-drawer__inner">
-        <a href="#work" class="mobile-drawer__link">Videos</a>
-        <a href="#behance" class="mobile-drawer__link">Behance</a>
-        <a href="#services" class="mobile-drawer__link">Services</a>
         <a href="#about" class="mobile-drawer__link">About</a>
-        <a href="#contact" class="mobile-drawer__link">Contact</a>
-        <a href="#contact" class="btn btn--lime btn--full">Start a Project</a>
+        <a href="#behance" class="mobile-drawer__link">Graphics</a>
+        <a href="#work" class="mobile-drawer__link">Videos</a>
       </div>
     </div>
   </header>
 
   <main>
     <!-- ======================================================================
-         2. CINEMATIC HERO SECTION WITH FEATURED SHOWREEL PLAYER
+         2. HERO SECTION
          ====================================================================== -->
     <section class="hero section" id="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <div class="eyebrow reveal" data-config="hero.eyebrow">
-            CREATIVE ENGINEERING • MOTION • VISUAL DESIGN
-          </div>
-
           <h1 class="hero__title reveal">
-            Visual stories, crafted to
-            <span class="text-gradient">move attention.</span>
+            I
+            <span class="hero__arrow-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12h15M13 5l7 7-7 7" />
+              </svg>
+            </span>
+            craft digital
+            <span class="text-gradient">products.</span>
           </h1>
 
-          <p class="hero__subtitle reveal" data-config="hero.subheadline">
-            Strategy-led video editing, high-impact commercials, and click-worthy visual design for modern brands and ambitious creators.
-          </p>
-
-          <div class="hero__cta-row reveal">
-            <a href="#work" class="btn btn--lime magnetic" data-cursor="VIEW">
-              <span data-config="hero.primaryCta">Explore Selected Work</span>
-              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn--glass magnetic" data-cursor="BOOK">
-              <span data-config="hero.secondaryCta">Let's Talk</span>
-            </a>
-          </div>
-
-          <div class="hero__tags reveal" aria-label="Core capabilities">
-            <span class="spec-pill">9:16 Viral Reels</span>
-            <span class="spec-pill">16:9 YouTube Retention</span>
-            <span class="spec-pill">DaVinci Color Grade</span>
-            <span class="spec-pill">High-CTR Thumbnails</span>
-          </div>
         </div>
 
-        <!-- Featured Showreel Player -->
-        <div class="hero__reel-wrap reveal">
-          <div class="showreel-frame glass-card" id="heroShowreelFrame" data-cursor="REEL">
-            <!-- Cinema HUD Top Bar -->
-            <div class="showreel-hud showreel-hud--top">
-              <span class="hud-badge">
-                <span class="rec-dot" aria-hidden="true"></span>
-                <span>REC // SHOWREEL 2026</span>
-              </span>
-              <span class="hud-timecode" id="heroTimecode">00:00:00:00</span>
-            </div>
-
-            <!-- Video Surface (HTML5 Video or YouTube/Vimeo fallback) -->
-            <div class="showreel-media" id="heroMediaContainer">
-              <video
-                id="heroVideo"
-                class="showreel-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="./assets/posters/hero-showreel.svg"
-              ></video>
-            </div>
-
-            <!-- Subtle Gradient Scrim -->
-            <div class="showreel-scrim" aria-hidden="true"></div>
-
-            <!-- Cinema HUD Bottom Controls -->
-            <div class="showreel-hud showreel-hud--bottom">
-              <div class="showreel-meta">
-                <span class="showreel-meta__label">FEATURED CUT</span>
-                <strong class="showreel-meta__title" id="heroShowreelTitle">2026 Director's Showreel</strong>
-              </div>
-
-              <div class="showreel-controls">
-                <button
-                  type="button"
-                  class="ctrl-btn"
-                  id="heroPlayBtn"
-                  aria-label="Pause showreel"
-                  title="Play / Pause"
-                >
-                  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" />
-                  </svg>
-                  <svg class="icon-play hidden" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="7,5 19,12 7,19" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  class="ctrl-btn"
-                  id="heroMuteBtn"
-                  aria-label="Unmute showreel"
-                  title="Mute / Unmute"
-                >
-                  <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
-                    <path d="M22 9l-6 6M16 9l6 6" stroke-linecap="round" />
-                  </svg>
-                  <svg class="icon-unmuted hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  class="ctrl-btn ctrl-btn--expand"
-                  id="heroLightboxBtn"
-                  aria-label="Open showreel in full-screen lightbox"
-                  title="Watch in Theater Mode"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                  <span>Theater</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         3. VIDEO PORTFOLIO
+         3. ABOUT SECTION
          ====================================================================== -->
-    <section class="work section" id="work">
+    <section class="results section" id="about">
       <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">01 // VIDEO PORTFOLIO</span>
-            <h2 class="section-title">Stories in motion.</h2>
-          </div>
-          <p class="section-lead">
-            A selection of video edits, reels, and commercial work. Preview a cut or open it in theater mode.
+        <div class="about-panel reveal">
+          <span class="section-kicker">01 // ABOUT AMAN</span>
+          <h2 class="about-panel__title">A little about me.</h2>
+          <p class="about-panel__copy" data-config="about.intro">
+            I'm Aman Singh — a designer who believes that good design connects, moves, and builds something greater. With a focus on branding, digital experiences, and visual storytelling, I work closely with ambitious people, brands, and organizations to bring ideas to life with clarity and character.
+          </p>
+          <p class="about-panel__copy" data-config="about.followup">
+            Whether it's shaping a brand from scratch, designing user-centered interfaces, or creating motion that speaks without words — I’m always driven by the belief that design is a bridge between people and possibility.
           </p>
         </div>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter videos by category">
-          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter-group="videos" data-filter="all">
-            <span>All</span>
-            <span class="filter-tab__count" data-count="all">0</span>
-          </button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter-group="videos" data-filter="reels">
-            <span>Reels</span>
-            <span class="filter-tab__count" data-count="reels">0</span>
-          </button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter-group="videos" data-filter="longform">
-            <span>Long-Form Video</span>
-            <span class="filter-tab__count" data-count="longform">0</span>
-          </button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter-group="videos" data-filter="commercial">
-            <span>Commercial Video</span>
-            <span class="filter-tab__count" data-count="commercial">0</span>
-          </button>
-        </div>
-
-        <div class="showcase-grid" id="videoGrid" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         4. BEHANCE PORTFOLIO
+         4. GRAPHICS PORTFOLIO
          ====================================================================== -->
     <section class="work section" id="behance">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">02 // BEHANCE PORTFOLIO</span>
+            <span class="section-kicker">02 // GRAPHICS PORTFOLIYO</span>
             <h2 class="section-title">Design work worth a closer look.</h2>
           </div>
           <p class="section-lead">
@@ -312,313 +165,50 @@
     </section>
 
     <!-- ======================================================================
-         5. SERVICES & WORKFLOW SECTION (BENTO GRID + MONOCHROME TOOLS STRIP)
+         5. VIDEO PORTFOLIO
          ====================================================================== -->
-    <section class="services section" id="services">
+    <section class="work section" id="work">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">03 // CAPABILITIES &amp; CRAFT</span>
-            <h2 class="section-title">Built for Retention &amp; Visual Impact.</h2>
+            <span class="section-kicker">03 // VIDEO PORTFOLIO</span>
+            <h2 class="section-title">Stories in motion.</h2>
           </div>
           <p class="section-lead">
-            Every cut, transition, sound cue, and thumbnail is engineered around viewer psychology and brand clarity.
+            A selection of video edits, reels, and commercial work. Preview a cut or open it in theater mode.
           </p>
         </div>
 
-        <!-- Bento Grid -->
-        <div class="bento-grid">
-          <article class="bento-card bento-card--wide glass-card reveal">
-            <div class="bento-card__top">
-              <span class="bento-index">01</span>
-              <span class="spec-pill spec-pill--lime">16:9 Flagship</span>
-            </div>
-            <h3 class="bento-card__title">High-Retention Video Editing</h3>
-            <p class="bento-card__desc">
-              Documentary essays, founder interviews, and YouTube storytelling structured around strong 30-second hooks, J/L-cut pacing, bespoke motion graphics, and retention curves that hold viewers to the final frame.
-            </p>
-            <ul class="bento-list">
-              <li>Narrative pacing &amp; story arc architecture</li>
-              <li>Custom lower-thirds, kinetic callouts &amp; UI animations</li>
-              <li>Broadcast-ready loudness mastering (-14 LUFS)</li>
-            </ul>
-          </article>
-
-          <article class="bento-card glass-card reveal">
-            <div class="bento-card__top">
-              <span class="bento-index">02</span>
-              <span class="spec-pill">9:16 Native</span>
-            </div>
-            <h3 class="bento-card__title">Short-Form Reels &amp; Shorts</h3>
-            <p class="bento-card__desc">
-              Scroll-stopping Instagram Reels, YouTube Shorts, and TikTok edits powered by pattern interrupts, speed ramps, and kinetic captions.
-            </p>
-            <ul class="bento-list">
-              <li>Frame-1 visual hook engineering</li>
-              <li>Beat-synced transitions &amp; tactile SFX</li>
-            </ul>
-          </article>
-
-          <article class="bento-card glass-card reveal">
-            <div class="bento-card__top">
-              <span class="bento-index">03</span>
-              <span class="spec-pill">ROAS Focused</span>
-            </div>
-            <h3 class="bento-card__title">Commercial &amp; Product Edits</h3>
-            <p class="bento-card__desc">
-              Sleek D2C launch films and performance ad creatives combining crisp DaVinci color grading, tactile foley, and clear conversion messaging.
-            </p>
-            <ul class="bento-list">
-              <li>Multi-ratio exports (9:16, 4:5, 16:9)</li>
-              <li>Modular hook variations for ad testing</li>
-            </ul>
-          </article>
-
-          <article class="bento-card bento-card--wide glass-card reveal">
-            <div class="bento-card__top">
-              <span class="bento-index">04</span>
-              <span class="spec-pill spec-pill--cyan">High-CTR Design</span>
-            </div>
-            <h3 class="bento-card__title">YouTube Thumbnails &amp; Brand Visuals</h3>
-            <p class="bento-card__desc">
-              Packaging that earns the click before the first frame plays. High-contrast YouTube thumbnails, campaign key art, typography systems, and channel rebrands crafted with studio-grade compositing.
-            </p>
-            <ul class="bento-list">
-              <li>A/B-ready thumbnail concepts &amp; facial/product lighting</li>
-              <li>Consistent creator visual systems &amp; social cover kits</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- 4-Step Workflow Strip -->
-        <div class="workflow-strip glass-card reveal">
-          <div class="workflow-step">
-            <span class="workflow-step__num">STEP 01</span>
-            <h4>Brief &amp; Hook Strategy</h4>
-            <p>Align on audience, platform format, and the opening 3-second visual hook.</p>
-          </div>
-          <div class="workflow-step">
-            <span class="workflow-step__num">STEP 02</span>
-            <h4>Rhythm &amp; Rough Cut</h4>
-            <p>Assemble the story spine, tighten dead air, and lock the pacing cadence.</p>
-          </div>
-          <div class="workflow-step">
-            <span class="workflow-step__num">STEP 03</span>
-            <h4>Grade, Sound &amp; Design</h4>
-            <p>Dial in DaVinci color, layered foley, motion typography, and key art.</p>
-          </div>
-          <div class="workflow-step">
-            <span class="workflow-step__num">STEP 04</span>
-            <h4>Frame-Accurate Delivery</h4>
-            <p>Clean revisions and crisp exports tailored for Reels, YouTube, or Paid Ads.</p>
-          </div>
-        </div>
-
-        <!-- Monochrome Creative Tools Strip -->
-        <div class="tools-strip reveal" aria-label="Industry standard creative tools">
-          <span class="tools-strip__label">CRAFTED WITH</span>
-          <div class="tools-strip__grid">
-            <!-- Adobe Premiere Pro -->
-            <div class="tool-badge" title="Adobe Premiere Pro">
-              <svg class="tool-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="32" height="32" rx="7" stroke="currentColor" stroke-width="1.8" />
-                <text x="18" y="23" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Pr</text>
-              </svg>
-              <span>Premiere Pro</span>
-            </div>
-
-            <!-- Adobe Photoshop -->
-            <div class="tool-badge" title="Adobe Photoshop">
-              <svg class="tool-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="32" height="32" rx="7" stroke="currentColor" stroke-width="1.8" />
-                <text x="18" y="23" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Ps</text>
-              </svg>
-              <span>Photoshop</span>
-            </div>
-
-            <!-- Adobe Illustrator -->
-            <div class="tool-badge" title="Adobe Illustrator">
-              <svg class="tool-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="32" height="32" rx="7" stroke="currentColor" stroke-width="1.8" />
-                <text x="18" y="23" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Ai</text>
-              </svg>
-              <span>Illustrator</span>
-            </div>
-
-            <!-- DaVinci Resolve (Monochrome Tri-Wheel Mark) -->
-            <div class="tool-badge" title="DaVinci Resolve">
-              <svg class="tool-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.8" />
-                <circle cx="18" cy="11.5" r="3.4" stroke="currentColor" stroke-width="1.8" />
-                <circle cx="12.4" cy="21.5" r="3.4" stroke="currentColor" stroke-width="1.8" />
-                <circle cx="23.6" cy="21.5" r="3.4" stroke="currentColor" stroke-width="1.8" />
-              </svg>
-              <span>DaVinci Resolve</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. CLIENT RESULTS, ABOUT & SOCIAL PROOF
-         ====================================================================== -->
-    <section class="results section" id="about">
-      <div class="container">
-        <!-- Minimalist Counter Stats -->
-        <div class="stats-grid reveal" id="statsGrid"></div>
-
-        <!-- About Split + Testimonials -->
-        <div class="about-layout">
-          <div class="about-panel glass-card reveal">
-            <span class="section-kicker">04 // BEHIND THE TIMELINE</span>
-            <h2 class="about-panel__title">
-              Precision editing meets designer instinct.
-            </h2>
-            <p class="about-panel__copy">
-              I partner with ambitious consumer brands, agencies, and digital creators to turn raw footage into scroll-stopping stories. From fast-paced 9:16 launch reels for lifestyle and tech brands to widescreen YouTube essays and custom thumbnail systems, every frame is cut with clear commercial intent.
-            </p>
-            <div class="about-panel__meta">
-              <div>
-                <span class="meta-label">FOCUS</span>
-                <strong data-config="brand.role">Video Editor &amp; Visual Designer</strong>
-              </div>
-              <div>
-                <span class="meta-label">WORKFLOW</span>
-                <strong data-config="brand.location">Remote Worldwide · IST / EST Friendly</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonials-stack" id="testimonialsGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         7. HIGH-CONVERTING CONTACT & FOOTER
-         ====================================================================== -->
-    <section class="contact section" id="contact">
-      <div class="container contact__grid">
-        <div class="contact__info reveal">
-          <span class="section-kicker">05 // START A PROJECT</span>
-          <h2 class="section-title">Let's Cut Something Unforgettable.</h2>
-          <p class="section-lead">
-            Have raw footage ready to transform, a campaign launch coming up, or need ongoing monthly editing &amp; thumbnail design? Drop a brief below or reach out directly.
-          </p>
-
-          <!-- One-Click Copy Email Box -->
-          <div class="email-copy-box glass-card">
-            <div>
-              <span class="meta-label">DIRECT EMAIL</span>
-              <a href="mailto:overallgraphics@gmail.com" class="email-copy-box__address" id="contactEmailLink">
-                overallgraphics@gmail.com
-              </a>
-            </div>
-            <button type="button" class="btn btn--lime btn--sm magnetic" id="copyEmailBtn" data-cursor="COPY">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <rect x="9" y="9" width="13" height="13" rx="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-              <span id="copyEmailLabel">Copy Email</span>
-            </button>
-          </div>
-
-          <!-- Direct Social Pills -->
-          <div class="social-pills">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill magnetic" id="socialWhatsapp" data-cursor="CHAT">
-              <span>WhatsApp</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill magnetic" id="socialInstagram" data-cursor="IG">
-              <span>Instagram</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill magnetic" id="socialBehance" data-cursor="BE">
-              <span>Behance</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill magnetic" id="socialYoutube" data-cursor="YT">
-              <span>YouTube</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Clean Inquiry Form -->
-        <form class="inquiry-form glass-card reveal" id="inquiryForm" novalidate>
-          <div class="form-row">
-            <div class="form-field">
-              <label for="clientName">Your Name</label>
-              <input id="clientName" name="name" type="text" placeholder="Alex Rivera" required />
-            </div>
-            <div class="form-field">
-              <label for="clientEmail">Email Address</label>
-              <input id="clientEmail" name="email" type="email" placeholder="alex@brand.com" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="projectType">Project Type</label>
-              <select id="projectType" name="projectType" required>
-                <option value="" disabled selected>Select a service...</option>
-                <option value="Short-Form Reels / Shorts (9:16)">Short-Form Reels / Shorts (9:16)</option>
-                <option value="YouTube Long-Form &amp; Packaging">YouTube Long-Form &amp; Packaging</option>
-                <option value="Commercial / Product Ad">Commercial / Product Ad</option>
-                <option value="Thumbnails &amp; Brand Visuals">Thumbnails &amp; Brand Visuals</option>
-                <option value="Monthly Retainer">Monthly Editing Retainer</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="projectBudget">Estimated Budget</label>
-              <select id="projectBudget" name="budget" required>
-                <option value="" disabled selected>Select budget range...</option>
-                <option value="$300 – $750">$300 – $750</option>
-                <option value="$750 – $1,500">$750 – $1,500</option>
-                <option value="$1,500 – $3,000">$1,500 – $3,000</option>
-                <option value="$3,000+ / Retainer">$3,000+ / Retainer</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="projectMessage">Project Details &amp; Timeline</label>
-            <textarea
-              id="projectMessage"
-              name="message"
-              rows="4"
-              placeholder="Share links to references, deliverables needed, and your target launch date..."
-              required
-            ></textarea>
-          </div>
-
-          <button type="submit" class="btn btn--lime btn--full magnetic" data-cursor="SEND">
-            <span>Send Project Brief</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
-              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter videos by category">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter-group="videos" data-filter="all">
+            <span>All</span>
+            <span class="filter-tab__count" data-count="all">0</span>
           </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter-group="videos" data-filter="reels">
+            <span>Reels</span>
+            <span class="filter-tab__count" data-count="reels">0</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter-group="videos" data-filter="longform">
+            <span>Long-Form Video</span>
+            <span class="filter-tab__count" data-count="longform">0</span>
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter-group="videos" data-filter="commercial">
+            <span>Commercial Video</span>
+            <span class="filter-tab__count" data-count="commercial">0</span>
+          </button>
+        </div>
 
-          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
-        </form>
+        <div class="showcase-grid" id="videoGrid" aria-live="polite"></div>
       </div>
     </section>
+
   </main>
 
   <footer class="footer">
     <div class="container footer__inner">
       <p>
         &copy; <span data-config="brand.year">2026</span>
-        <strong data-config="brand.name">OVERALL STUDIO</strong>. Crafted for motion &amp; visual storytelling.
+        <strong data-config="brand.name">AMAN PORTFOLIYO</strong>. Crafted for motion &amp; visual storytelling.
       </p>
       <a href="#hero" class="footer__top">Back to Top ↑</a>
     </div>
@@ -746,6 +336,7 @@
   <!-- Modular Scripts (work seamlessly on both file:// and http://) -->
   <script defer src="./js/config.js"></script>
   <script defer src="./js/projects.js"></script>
+  <script defer src="./js/behance-feed.js"></script>
   <script defer src="./js/app.js"></script>
 </body>
 </html>

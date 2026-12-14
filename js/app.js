@@ -10,7 +10,11 @@
   const CONFIG = window.PORTFOLIO_CONFIG || {};
   const PROJECTS = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
   const VIDEO_PROJECTS = PROJECTS.filter((project) => !project.behanceUrl);
-  const BEHANCE_PROJECTS = PROJECTS.filter((project) => Boolean(project.behanceUrl));
+  const BEHANCE_FEED_PROJECTS = Array.isArray(window.BEHANCE_FEED_PROJECTS) ? window.BEHANCE_FEED_PROJECTS : [];
+  const BEHANCE_PROJECTS = [
+    ...BEHANCE_FEED_PROJECTS,
+    ...PROJECTS.filter((project) => Boolean(project.behanceUrl))
+  ];
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -19,7 +23,6 @@
   let lightboxList = [];
   let lightboxIndex = -1;
   let activeLightboxVideo = null;
-  let heroWasPlayingBeforeLightbox = false;
   let lazyObserver = null;
   let toastTimer = null;
 
@@ -35,15 +38,6 @@
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-  }
-
-  function formatTimecode(seconds, fps = 30) {
-    if (!Number.isFinite(seconds) || seconds < 0) return "00:00:00:00";
-    const hrs = Math.floor(seconds / 3600);
-    const mins = Math.floor((seconds % 3600) / 60);
-    const secs = Math.floor(seconds % 60);
-    const frames = Math.floor((seconds % 1) * fps);
-    return [hrs, mins, secs, frames].map((n) => String(n).padStart(2, "0")).join(":");
   }
 
   function parseYouTubeId(url) {
@@ -76,7 +70,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. HYDRATE STATIC CONFIG, STATS, TESTIMONIALS & SOCIAL LINKS
+     2. HYDRATE STATIC CONFIG
      -------------------------------------------------------------------------- */
   function hydrateConfig() {
     $$("[data-config]").forEach((el) => {
@@ -88,168 +82,6 @@
       document.title = `${CONFIG.brand.name} — ${CONFIG.brand.role || "Video Editor & Visual Designer"}`;
     }
 
-    // Contact links
-    const contact = CONFIG.contact || {};
-    const emailLink = $("#contactEmailLink");
-    if (emailLink && contact.email) {
-      emailLink.textContent = contact.email;
-      emailLink.href = `mailto:${contact.email}`;
-    }
-
-    const socialMap = {
-      "#socialWhatsapp": contact.whatsappUrl,
-      "#socialInstagram": contact.instagramUrl,
-      "#socialBehance": contact.behanceUrl,
-      "#socialYoutube": contact.youtubeUrl
-    };
-    Object.entries(socialMap).forEach(([sel, href]) => {
-      const node = $(sel);
-      if (node && href) node.href = href;
-    });
-
-    renderStats();
-    renderTestimonials();
-  }
-
-  function renderStats() {
-    const grid = $("#statsGrid");
-    if (!grid || !Array.isArray(CONFIG.stats)) return;
-
-    grid.innerHTML = CONFIG.stats
-      .map(
-        (stat, idx) => `
-      <div class="stat-card" style="transition-delay: ${idx * 70}ms">
-        <div class="stat-card__value"
-             data-count-target="${stat.value}"
-             data-count-decimals="${stat.decimals || 0}"
-             data-count-suffix="${stat.suffix || ""}">
-          0${stat.suffix || ""}
-        </div>
-        <div class="stat-card__label">${stat.label}</div>
-      </div>
-    `
-      )
-      .join("");
-  }
-
-  function renderTestimonials() {
-    const container = $("#testimonialsGrid");
-    if (!container || !Array.isArray(CONFIG.testimonials)) return;
-
-    container.innerHTML = CONFIG.testimonials
-      .map(
-        (item) => `
-      <article class="testimonial-card glass-card reveal">
-        <p class="testimonial-card__quote">“${item.quote}”</p>
-        <div class="testimonial-card__footer">
-          <div>
-            <span class="testimonial-card__author">${item.author}</span>
-            <span class="testimonial-card__role">${item.role}</span>
-          </div>
-          <span class="spec-pill spec-pill--lime">${item.metric}</span>
-        </div>
-      </article>
-    `
-      )
-      .join("");
-  }
-
-  /* --------------------------------------------------------------------------
-     3. HERO FEATURED SHOWREEL PLAYER
-     -------------------------------------------------------------------------- */
-  function initHeroShowreel() {
-    const reel = CONFIG.hero && CONFIG.hero.showreel;
-    const video = $("#heroVideo");
-    const playBtn = $("#heroPlayBtn");
-    const muteBtn = $("#heroMuteBtn");
-    const lightboxBtn = $("#heroLightboxBtn");
-    const titleEl = $("#heroShowreelTitle");
-    const timecodeEl = $("#heroTimecode");
-
-    if (!reel || !video) return;
-    if (titleEl) titleEl.textContent = reel.title;
-    if (reel.poster) video.poster = reel.poster;
-
-    if (reel.type === "mp4" && reel.src) {
-      video.src = reel.src;
-      video.muted = true;
-      video.play().catch(() => {
-        // Autoplay blocked fallback: toggle play icon state cleanly
-        updateHeroPlayIcon(false);
-      });
-    }
-
-    function updateHeroPlayIcon(isPlaying) {
-      if (!playBtn) return;
-      $(".icon-pause", playBtn).classList.toggle("hidden", !isPlaying);
-      $(".icon-play", playBtn).classList.toggle("hidden", isPlaying);
-      playBtn.setAttribute("aria-label", isPlaying ? "Pause showreel" : "Play showreel");
-    }
-
-    function updateHeroMuteIcon(isMuted) {
-      if (!muteBtn) return;
-      $(".icon-muted", muteBtn).classList.toggle("hidden", !isMuted);
-      $(".icon-unmuted", muteBtn).classList.toggle("hidden", isMuted);
-      muteBtn.setAttribute("aria-label", isMuted ? "Unmute showreel" : "Mute showreel");
-    }
-
-    video.addEventListener("timeupdate", () => {
-      if (timecodeEl) timecodeEl.textContent = formatTimecode(video.currentTime, 30);
-    });
-
-    video.addEventListener("play", () => updateHeroPlayIcon(true));
-    video.addEventListener("pause", () => updateHeroPlayIcon(false));
-
-    if (playBtn) {
-      playBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (video.paused) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    }
-
-    if (muteBtn) {
-      muteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        video.muted = !video.muted;
-        updateHeroMuteIcon(video.muted);
-      });
-    }
-
-    const openShowreelTheater = () => {
-      const showreelProject = {
-        id: "hero-showreel",
-        title: reel.title,
-        client: reel.client,
-        categoryLabel: reel.category,
-        aspect: reel.aspect || "16:9",
-        duration: reel.duration || "Showreel",
-        mediaType: reel.type || "mp4",
-        videoUrl: reel.src,
-        poster: reel.poster || "",
-        metrics: "Featured Reel",
-        breakdown: reel.breakdown
-      };
-      openLightbox(showreelProject, [showreelProject], 0);
-    };
-
-    if (lightboxBtn) {
-      lightboxBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openShowreelTheater();
-      });
-    }
-
-    const frame = $("#heroShowreelFrame");
-    if (frame) {
-      frame.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        openShowreelTheater();
-      });
-    }
   }
 
   /* --------------------------------------------------------------------------
@@ -365,41 +197,40 @@
 
         return `
           <${cardElement}
-            class="video-card ${aspectClass}"
+            class="video-card ${aspectClass}${isExternalProject ? " video-card--behance" : ""}"
             ${isExternalProject ? `href="${project.behanceUrl}" target="_blank" rel="noopener noreferrer"` : `role="button" tabindex="0"`}
             data-index="${idx}"
             data-accent="${project.accent || "lime"}"
-            data-cursor="${isExternalProject ? "OPEN" : "PLAY"}"
             aria-label="${isExternalProject ? `View ${project.title} on Behance (opens in a new tab)` : `Play ${project.title}`}"
           >
             <div class="video-card__backdrop" aria-hidden="true"></div>
             <div class="video-card__media">${mediaMarkup}</div>
             <div class="video-card__scrim" aria-hidden="true"></div>
 
-            <div class="video-card__top">
-              <span class="card-badge">${mediaBadge}</span>
-              <span class="card-badge">${isExternalProject ? "OPEN PROJECT ↗" : `${project.duration || "VIDEO"} · PREVIEW`}</span>
-            </div>
+            ${
+              isExternalProject
+                ? ""
+                : `
+                  <div class="video-card__top">
+                    <span class="card-badge">${mediaBadge}</span>
+                    <span class="card-badge">${project.duration || "VIDEO"} · PREVIEW</span>
+                  </div>
 
-            <div class="video-card__center-play" aria-hidden="true">
-              ${
-                project.mediaType === "image"
-                  ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22">
-                       <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/>
-                     </svg>`
-                  : `<svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-                       <polygon points="8,5 19,12 8,19" />
-                     </svg>`
-              }
-            </div>
+                  <div class="video-card__center-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                      <polygon points="8,5 19,12 8,19" />
+                    </svg>
+                  </div>
+                `
+            }
 
             <div class="video-card__bottom">
               <div class="video-card__meta">
                 <span>${project.categoryLabel}</span>
-                <span>${isExternalProject ? "BEHANCE ↗" : project.duration || "VIDEO"}</span>
+                ${isExternalProject ? "" : `<span>${project.duration || "VIDEO"}</span>`}
               </div>
               <h3 class="video-card__title">${project.title}</h3>
-              <p class="video-card__client">${project.client}${project.metrics ? ` · ${project.metrics}` : ""}</p>
+              ${isExternalProject ? "" : `<p class="video-card__client">${project.client}${project.metrics ? ` · ${project.metrics}` : ""}</p>`}
             </div>
 
             <div class="video-card__progress" aria-hidden="true">
@@ -451,7 +282,6 @@
 
     });
 
-    bindCursorTargets();
   }
 
   function initFilters() {
@@ -486,15 +316,6 @@
 
     lightboxList = list || [project];
     lightboxIndex = index;
-
-    // Pause hero showreel while lightbox is active
-    const heroVideo = $("#heroVideo");
-    if (heroVideo && !heroVideo.paused) {
-      heroWasPlayingBeforeLightbox = true;
-      heroVideo.pause();
-    } else {
-      heroWasPlayingBeforeLightbox = false;
-    }
 
     // Clear previous media
     mediaWrap.innerHTML = "";
@@ -660,10 +481,6 @@
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
 
-    const heroVideo = $("#heroVideo");
-    if (heroVideo && heroWasPlayingBeforeLightbox) {
-      heroVideo.play().catch(() => {});
-    }
   }
 
   function stepLightbox(delta) {
@@ -693,9 +510,9 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. SCROLL REVEALS, COUNTER STATS & NAVBAR STATE
+     6. SCROLL REVEALS & NAVBAR STATE
      -------------------------------------------------------------------------- */
-  function initScrollAndCounters() {
+  function initScrollAndNavigation() {
     const navbar = $("#navbar");
     const navToggle = $("#navToggle");
     const mobileDrawer = $("#mobileDrawer");
@@ -741,89 +558,14 @@
 
     $$(".reveal").forEach((el) => revealObs.observe(el));
 
-    // Stat count-up animation
-    const statObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          animateCounter(el);
-          statObs.unobserve(el);
-        });
-      },
-      { threshold: 0.4 }
-    );
-
-    $$("[data-count-target]").forEach((el) => statObs.observe(el));
-  }
-
-  function animateCounter(el) {
-    const target = Number(el.dataset.countTarget);
-    const decimals = Number(el.dataset.countDecimals || 0);
-    const suffix = el.dataset.countSuffix || "";
-
-    if (REDUCED_MOTION || !Number.isFinite(target)) {
-      el.textContent = `${target.toFixed(decimals)}${suffix}`;
-      return;
-    }
-
-    const duration = 1250;
-    const start = performance.now();
-
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = target * eased;
-      el.textContent = `${current.toFixed(decimals)}${suffix}`;
-      if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = `${target.toFixed(decimals)}${suffix}`;
-    }
-
-    requestAnimationFrame(tick);
   }
 
   /* --------------------------------------------------------------------------
-     7. CUSTOM CURSOR FOLLOWER & MAGNETIC BUTTON PHYSICS
+     7. MAGNETIC BUTTON PHYSICS
      -------------------------------------------------------------------------- */
-  function initCursorAndMagnetics() {
+  function initMagneticButtons() {
     if (!FINE_POINTER || REDUCED_MOTION) return;
 
-    const dot = $("#cursorDot");
-    const ring = $("#cursorRing");
-    const label = $("#cursorLabel");
-    if (!dot || !ring) return;
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-
-    document.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-      dot.style.left = `${mouseX}px`;
-      dot.style.top = `${mouseY}px`;
-    });
-
-    document.addEventListener("mouseleave", () => {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-    });
-
-    function loop() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-
-    bindCursorTargets();
-
-    // Magnetic button pull
     $$(".magnetic").forEach((el) => {
       el.addEventListener("mousemove", (e) => {
         const rect = el.getBoundingClientRect();
@@ -837,103 +579,16 @@
     });
   }
 
-  function bindCursorTargets() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-    const ring = $("#cursorRing");
-    const label = $("#cursorLabel");
-    if (!ring || !label) return;
-
-    $$("[data-cursor]").forEach((target) => {
-      if (target.dataset.cursorBound === "true") return;
-      target.dataset.cursorBound = "true";
-
-      target.addEventListener("mouseenter", () => {
-        label.textContent = target.dataset.cursor || "VIEW";
-        ring.classList.add("is-active");
-      });
-
-      target.addEventListener("mouseleave", () => {
-        ring.classList.remove("is-active");
-      });
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     8. ONE-CLICK COPY EMAIL & CONTACT BRIEF FORM
-     -------------------------------------------------------------------------- */
-  function initContact() {
-    const copyBtn = $("#copyEmailBtn");
-    const copyLabel = $("#copyEmailLabel");
-    const email = (CONFIG.contact && CONFIG.contact.email) || "overallgraphics@gmail.com";
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(email);
-          } else {
-            const temp = document.createElement("textarea");
-            temp.value = email;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            temp.remove();
-          }
-          if (copyLabel) copyLabel.textContent = "Copied!";
-          showToast(`Email copied: ${email}`);
-          setTimeout(() => {
-            if (copyLabel) copyLabel.textContent = "Copy Email";
-          }, 2200);
-        } catch {
-          showToast(`Email: ${email}`);
-        }
-      });
-    }
-
-    const form = $("#inquiryForm");
-    const feedback = $("#formFeedback");
-    if (form && feedback) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const data = new FormData(form);
-        const name = String(data.get("name") || "").trim();
-        const senderEmail = String(data.get("email") || "").trim();
-        const projectType = String(data.get("projectType") || "").trim();
-        const budget = String(data.get("budget") || "").trim();
-        const message = String(data.get("message") || "").trim();
-
-        if (!name || !senderEmail || !projectType || !budget || !message) {
-          feedback.className = "form-feedback is-error";
-          feedback.textContent = "Please complete all fields before sending your brief.";
-          return;
-        }
-
-        const subject = encodeURIComponent(`[Portfolio Brief] ${projectType} — ${name}`);
-        const body = encodeURIComponent(
-          `Hi,\n\nName: ${name}\nEmail: ${senderEmail}\nProject Type: ${projectType}\nBudget: ${budget}\n\nProject Details:\n${message}`
-        );
-        const mailtoHref = `mailto:${email}?subject=${subject}&body=${body}`;
-
-        feedback.className = "form-feedback is-success";
-        feedback.innerHTML = `Brief prepared for <strong>${name}</strong>! <a href="${mailtoHref}" style="text-decoration:underline;">Click here to launch your email app</a> or message directly on WhatsApp.`;
-        showToast("Project brief ready to send!");
-        form.reset();
-      });
-    }
-  }
-
   /* --------------------------------------------------------------------------
      BOOT
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", () => {
     hydrateConfig();
-    initHeroShowreel();
     initFilters();
     renderShowcaseGrid("videos");
     renderShowcaseGrid("behance");
     initLightboxEvents();
-    initScrollAndCounters();
-    initCursorAndMagnetics();
-    initContact();
+    initScrollAndNavigation();
+    initMagneticButtons();
   });
 })();

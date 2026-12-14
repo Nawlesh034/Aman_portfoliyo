@@ -1,4 +1,4 @@
-# OVERALL STUDIO — Video Editor & Visual Designer Portfolio
+# AMAN PORTFOLIYO — Video Editor & Visual Designer Portfolio
 
 Welcome! This is a dark-mode, zero-dependency portfolio website built with clean HTML, CSS, and JavaScript. No Node.js, npm install, or build step is required to run or edit it.
 
@@ -37,10 +37,9 @@ First, **extract (unzip)** the entire folder anywhere on your computer (for exam
 
 Open **`js/config.js`** in any text editor (Notepad, VS Code, etc.). Every setting is clearly labeled:
 
-- **Studio Name & Monogram:** Edit `brand.name` and `brand.mark`.
-- **Hero Headline & Showreel:** Edit `hero.headline`, `hero.subheadline`, and `hero.showreel.src`.
-- **Stats & Testimonials:** Edit `stats` and `testimonials`.
-- **Contact Email & Socials:** Edit `contact.email`, `contact.whatsappUrl`, `contact.instagramUrl`, `contact.behanceUrl`, and `contact.youtubeUrl`.
+- **Studio Name & Monogram:** Edit `brand.name`, `brand.mark`, `brand.role`, and `brand.year`.
+- **Hero Headline:** Edit `hero.headline`.
+- **About Copy:** Edit `about.intro` and `about.followup`.
 
 Save the file and refresh your browser to see your changes immediately.
 
@@ -78,6 +77,8 @@ Open **`js/projects.js`** in any text editor. Each project card is a simple bloc
   - `aspect`: `"9:16"` for vertical reels/shorts, or `"16:9"` for widescreen videos.
   - `category`: `"reels"`, `"longform"`, `"commercial"`, or `"graphics"`.
 
+New projects published on the Overall Graphics Behance profile are synced automatically every six hours by GitHub Actions. The workflow adds new feed items to `js/behance-feed.js`; push the repository to GitHub and enable Actions to use it. If your hosting provider is connected to this repository and deploys changes from the default branch, the synced projects will appear after its next deployment. For manual hosting, redeploy the site after the workflow updates the repository. You can also run **Sync Behance Projects** manually from the repository's Actions tab.
+
 ---
 
 ## 4. How to Customize Colors & Fonts
@@ -93,9 +94,12 @@ Open **`css/styles.css`** and edit the CSS variables at the very top (`:root`):
 
 - `index.html` — Main webpage layout
 - `css/styles.css` — Styling, dark glassmorphism, animations, responsive grids
-- `js/config.js` — Brand name, email, showreel, stats, testimonials, social links
-- `js/projects.js` — Portfolio video & graphic card catalog
+- `js/config.js` — Brand details and About copy
+- `js/projects.js` — Video projects and curated Behance projects
+- `js/behance-feed.js` — Behance projects synced automatically from the RSS feed
 - `js/app.js` — Interactive filtering, lazy loading, hover previews, and theater lightbox player
+- `scripts/sync-behance.cjs` — RSS feed synchronization script
+- `.github/workflows/sync-behance.yml` — Scheduled Behance sync workflow
 - `assets/posters/` — Poster cover artwork for video cards
 - `assets/graphics/` — Artwork for the Thumbnails & Graphics category
 - `serve.ps1` — Built-in Windows local preview server

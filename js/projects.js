@@ -1,6 +1,6 @@
 /**
- * Published Behance projects for Overall Graphics.
- * Update this list when new work is published to the profile.
+ * Video projects and curated Behance projects for Overall Graphics.
+ * Newly published Behance projects are added from the RSS sync feed.
  */
 window.PORTFOLIO_PROJECTS = [
   {
@@ -17,21 +17,6 @@ window.PORTFOLIO_PROJECTS = [
     poster: "./assets/posters/philips-reel.svg",
     accent: "lime",
     metrics: "Product Reel"
-  },
-  {
-    id: "october-cinematic",
-    title: "October - Widescreen Visual Narrative",
-    client: "Director's Cut",
-    category: "longform",
-    tags: ["longform"],
-    categoryLabel: "YouTube & Long-Form",
-    aspect: "16:9",
-    duration: "00:21",
-    mediaType: "mp4",
-    videoUrl: "./october%20aman.mp4",
-    poster: "./assets/posters/october-narrative.svg",
-    accent: "cyan",
-    metrics: "Cinematic Edit"
   },
   {
     id: "phonepe-fintech",
