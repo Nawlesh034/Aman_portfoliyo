@@ -1017,6 +1017,7 @@ textarea {
 }
 
 .lightbox__embed-frame--vertical {
+  width: min(100%, 420px, 41.625vh);
   max-width: 420px;
   aspect-ratio: 9 / 16;
 }

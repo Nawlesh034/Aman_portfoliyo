@@ -160,6 +160,11 @@
           : "video-card--vertical";
         const isExternalProject = Boolean(project.behanceUrl);
         const cardElement = isExternalProject ? "a" : "article";
+        const previewLabel = project.duration
+          ? `${project.duration} · PREVIEW`
+          : project.mediaType === "youtube"
+          ? "WATCH"
+          : "VIDEO · PREVIEW";
         const mediaBadge =
           project.mediaType === "youtube"
             ? "YOUTUBE"
@@ -213,7 +218,7 @@
                 : `
                   <div class="video-card__top">
                     <span class="card-badge">${mediaBadge}</span>
-                    <span class="card-badge">${project.duration || "VIDEO"} · PREVIEW</span>
+                    <span class="card-badge">${previewLabel}</span>
                   </div>
 
                   <div class="video-card__center-play" aria-hidden="true">
@@ -227,7 +232,7 @@
             <div class="video-card__bottom">
               <div class="video-card__meta">
                 <span>${project.categoryLabel}</span>
-                ${isExternalProject ? "" : `<span>${project.duration || "VIDEO"}</span>`}
+                ${project.duration && !isExternalProject ? `<span>${project.duration}</span>` : ""}
               </div>
               <h3 class="video-card__title">${project.title}</h3>
               ${isExternalProject ? "" : `<p class="video-card__client">${project.client}${project.metrics ? ` · ${project.metrics}` : ""}</p>`}
@@ -270,6 +275,9 @@
           });
         }
 
+      }
+
+      if (!project.behanceUrl) {
         const handleOpen = () => openLightbox(project, visibleProjects, idx);
         card.addEventListener("click", handleOpen);
         card.addEventListener("keydown", (event) => {
@@ -340,11 +348,10 @@
       const iframe = document.createElement("iframe");
       iframe.className = `lightbox__embed-frame ${project.aspect === "9:16" ? "lightbox__embed-frame--vertical" : ""}`;
       iframe.src = ytId
-        ? `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`
+        ? `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&controls=1&playsinline=1&rel=0`
         : project.videoUrl;
       iframe.title = project.title;
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-      iframe.allowFullscreen = true;
       mediaWrap.appendChild(iframe);
     } else if (project.mediaType === "vimeo") {
       const vimeoId = parseVimeoId(project.videoUrl);
@@ -367,18 +374,22 @@
     // Populate Editing Breakdown Sidebar
     $("#lightboxCategory").textContent = project.categoryLabel || "Project";
     $("#lightboxClient").textContent = project.client || "Client";
-    $("#lightboxMetrics").textContent = project.metrics || project.duration || "";
+    const metric = project.metrics || project.duration || "";
+    $("#lightboxMetrics").textContent = metric;
+    $("#lightboxMetrics").classList.toggle("hidden", !metric);
     $("#lightboxTitle").textContent = project.title;
 
-    const bd = project.breakdown || {};
-    $("#lbPacing").textContent = bd.pacing || "Precision rhythm cut engineered for high viewer retention.";
-    $("#lbColor").textContent = bd.color || "Custom color pipeline graded for consistent contrast and tone.";
-    $("#lbSound").textContent = bd.sound || "Balanced sound design, foley transitions, and dialogue clarity.";
+    const bd = project.breakdown;
+    $(".breakdown-list").classList.toggle("hidden", !bd);
+    if (bd) {
+      $("#lbPacing").textContent = bd.pacing || "";
+      $("#lbColor").textContent = bd.color || "";
+      $("#lbSound").textContent = bd.sound || "";
 
-    const toolsWrap = $("#lbTools");
-    toolsWrap.innerHTML = (bd.tools || ["Premiere Pro"])
-      .map((tool) => `<span class="spec-pill">${tool}</span>`)
-      .join("");
+      $("#lbTools").innerHTML = (bd.tools || [])
+        .map((tool) => `<span class="spec-pill">${tool}</span>`)
+        .join("");
+    }
 
     const prevBtn = $("#lbPrevBtn");
     const nextBtn = $("#lbNextBtn");
