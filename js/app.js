@@ -202,7 +202,7 @@
 
         return `
           <${cardElement}
-            class="video-card ${aspectClass}${isExternalProject ? " video-card--behance" : ""}"
+            class="video-card ${aspectClass}${isExternalProject ? " video-card--behance" : ""}${project.mediaType === "youtube" ? " video-card--youtube" : ""}"
             ${isExternalProject ? `href="${project.behanceUrl}" target="_blank" rel="noopener noreferrer"` : `role="button" tabindex="0"`}
             data-index="${idx}"
             data-accent="${project.accent || "lime"}"
@@ -216,10 +216,16 @@
               isExternalProject
                 ? ""
                 : `
-                  <div class="video-card__top">
-                    <span class="card-badge">${mediaBadge}</span>
-                    <span class="card-badge">${previewLabel}</span>
-                  </div>
+                  ${
+                    project.mediaType === "youtube"
+                      ? ""
+                      : `
+                        <div class="video-card__top">
+                          <span class="card-badge">${mediaBadge}</span>
+                          <span class="card-badge">${previewLabel}</span>
+                        </div>
+                      `
+                  }
 
                   <div class="video-card__center-play" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
@@ -230,12 +236,18 @@
             }
 
             <div class="video-card__bottom">
-              <div class="video-card__meta">
-                <span>${project.categoryLabel}</span>
-                ${project.duration && !isExternalProject ? `<span>${project.duration}</span>` : ""}
-              </div>
+              ${
+                project.mediaType === "youtube"
+                  ? ""
+                  : `
+                    <div class="video-card__meta">
+                      <span>${project.categoryLabel}</span>
+                      ${project.duration && !isExternalProject ? `<span>${project.duration}</span>` : ""}
+                    </div>
+                  `
+              }
               <h3 class="video-card__title">${project.title}</h3>
-              ${isExternalProject ? "" : `<p class="video-card__client">${project.client}${project.metrics ? ` · ${project.metrics}` : ""}</p>`}
+              ${isExternalProject || project.mediaType === "youtube" ? "" : `<p class="video-card__client">${project.client}${project.metrics ? ` · ${project.metrics}` : ""}</p>`}
             </div>
 
             <div class="video-card__progress" aria-hidden="true">
@@ -373,7 +385,9 @@
 
     // Populate Editing Breakdown Sidebar
     $("#lightboxCategory").textContent = project.categoryLabel || "Project";
+    $("#lightboxCategory").classList.toggle("hidden", project.mediaType === "youtube");
     $("#lightboxClient").textContent = project.client || "Client";
+    $("#lightboxClient").classList.toggle("hidden", project.mediaType === "youtube");
     const metric = project.metrics || project.duration || "";
     $("#lightboxMetrics").textContent = metric;
     $("#lightboxMetrics").classList.toggle("hidden", !metric);

@@ -13,7 +13,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/_Seh0_9g4Nc",
-    poster: "https://i.ytimg.com/vi/_Seh0_9g4Nc/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/_Seh0_9g4Nc/maxresdefault.jpg",
     accent: "lime"
   },
   {
@@ -26,7 +26,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/eBeLSLNMzCs",
-    poster: "https://i.ytimg.com/vi/eBeLSLNMzCs/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/eBeLSLNMzCs/maxresdefault.jpg",
     accent: "purple"
   },
   {
@@ -39,7 +39,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/nyfAyuEzLoE",
-    poster: "https://i.ytimg.com/vi/nyfAyuEzLoE/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/nyfAyuEzLoE/maxresdefault.jpg",
     accent: "lime"
   },
   {
@@ -52,7 +52,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/h29o9UZLV8M",
-    poster: "https://i.ytimg.com/vi/h29o9UZLV8M/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/h29o9UZLV8M/maxresdefault.jpg",
     accent: "cyan"
   },
   {
@@ -65,7 +65,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/iqmnjt8DaEo",
-    poster: "https://i.ytimg.com/vi/iqmnjt8DaEo/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/iqmnjt8DaEo/maxresdefault.jpg",
     accent: "purple"
   },
   {
@@ -78,7 +78,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/Gvjxm7lF_Ow",
-    poster: "https://i.ytimg.com/vi/Gvjxm7lF_Ow/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/Gvjxm7lF_Ow/maxresdefault.jpg",
     accent: "lime"
   },
   {
@@ -91,7 +91,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/oCuZRS8Vvx4",
-    poster: "https://i.ytimg.com/vi/oCuZRS8Vvx4/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/oCuZRS8Vvx4/maxresdefault.jpg",
     accent: "purple"
   },
   {
@@ -104,7 +104,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/8HY8lyUwM6k",
-    poster: "https://i.ytimg.com/vi/8HY8lyUwM6k/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/8HY8lyUwM6k/maxresdefault.jpg",
     accent: "cyan"
   },
   {
@@ -117,7 +117,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/HWpJzunLJ68",
-    poster: "https://i.ytimg.com/vi/HWpJzunLJ68/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/HWpJzunLJ68/maxresdefault.jpg",
     accent: "lime"
   },
   {
@@ -130,7 +130,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/I8qWUOZ_tug",
-    poster: "https://i.ytimg.com/vi/I8qWUOZ_tug/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/I8qWUOZ_tug/maxresdefault.jpg",
     accent: "purple"
   },
   {
@@ -143,7 +143,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/sAe_tUX0e-A",
-    poster: "https://i.ytimg.com/vi/sAe_tUX0e-A/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/sAe_tUX0e-A/maxresdefault.jpg",
     accent: "cyan"
   },
   {
@@ -156,7 +156,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/K7E3PZYYVi0",
-    poster: "https://i.ytimg.com/vi/K7E3PZYYVi0/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/K7E3PZYYVi0/maxresdefault.jpg",
     accent: "lime"
   },
   {
@@ -169,7 +169,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/mL__oEDTM5E",
-    poster: "https://i.ytimg.com/vi/mL__oEDTM5E/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/mL__oEDTM5E/maxresdefault.jpg",
     accent: "purple"
   },
   {
@@ -182,7 +182,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/-bndCSbFpoQ",
-    poster: "https://i.ytimg.com/vi/-bndCSbFpoQ/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/-bndCSbFpoQ/maxresdefault.jpg",
     accent: "cyan"
   },
   {
@@ -195,7 +195,7 @@ window.PORTFOLIO_PROJECTS = [
     aspect: "9:16",
     mediaType: "youtube",
     videoUrl: "https://www.youtube.com/shorts/TteMpwBdtI0",
-    poster: "https://i.ytimg.com/vi/TteMpwBdtI0/hq2.jpg",
+    poster: "https://i.ytimg.com/vi/TteMpwBdtI0/maxresdefault.jpg",
     accent: "purple"
   },
   {

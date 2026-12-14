@@ -1,4 +1,4 @@
-# AMAN PORTFOLIYO — Video Editor & Visual Designer Portfolio
+# AMAN PORTFOLIO — Video Editor & Visual Designer Portfolio
 
 Welcome! This is a dark-mode, zero-dependency portfolio website built with clean HTML, CSS, and JavaScript. No Node.js, npm install, or build step is required to run or edit it.
 
