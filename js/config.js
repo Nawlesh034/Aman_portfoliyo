@@ -9,7 +9,6 @@
 window.PORTFOLIO_CONFIG = {
   brand: {
     name: "AMAN PORTFOLIO", // Studio display name
-    mark: "AP",              // 2-letter monogram shown in the navbar badge
     role: "Video Editor & Visual Designer",
     year: "2026"
   },
